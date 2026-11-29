@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Voltix Lumière</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0f172a;color:white;padding:20px}
+h1{text-align:center;color:#facc15;font-size:28px;margin:20px 0 5px}
+p{text-align:center;color:#cbd5e1}
+.box{background:#1e293b;border-radius:16px;padding:20px;margin-top:20px;text-align:center}
+.big{font-size:48px;margin:10px 0}
+button{width:100%;padding:15px;border:none;border-radius:12px;font-size:18px;font-weight:bold;margin-top:10px;cursor:pointer}
+.on{background:#facc15;color:#000}
+.off{background:#334155;color:white}
+.small{width:48%;display:inline-block}
+</style>
+</head>
+<body>
+<h1>⚡ VOLTIX</h1>
+<p>Lumière Application</p>
+<div class="box">
+<p>Ma Lumière</p>
+<div class="big" id="etat">💡 ÉTEINTE</div>
+<button class="on" onclick="allumer()">ALLUMER</button>
+<button class="off" onclick="eteindre()">ÉTEINDRE</button>
+</div>
+<div class="box">
+<p>Couleur de la lumière</p><br>
+<button class="small on" onclick="couleur('#facc15')">Jaune</button>
+<button class="small" style="background:#22c55e;color:white" onclick="couleur('#22c55e')">Vert</button><br><br>
+<button class="small" style="background:#3b82f6;color:white" onclick="couleur('#3b82f6')">Bleu</button>
+<button class="small" style="background:#ef4444;color:white" onclick="couleur('#ef4444')">Rouge</button>
+</div>
+<div class="box" id="lampe" style="height:100px;background:#334155;border-radius:12px"></div>
+<script>
+function allumer(){document.getElementById('etat').innerText='💡 ALLUMÉE';document.getElementById('lampe').style.background='#facc15';}
+function eteindre(){document.getElementById('etat').innerText='💡 ÉTEINTE';document.getElementById('lampe').style.background='#334155';}
+function couleur(c){document.getElementById('lampe').style.background=c;document.getElementById('etat').innerText='💡 ALLUMÉE';}
+</script>
+</body>
+</html>
