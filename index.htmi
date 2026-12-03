@@ -1,1 +1,35 @@
 
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VOLTIX - Lumière Cool à Porto Novo</title>
+<style>
+body{margin:0;font-family:Arial;background:#0a0f1e;color:white;text-align:center}
+header{padding:40px 20px;background:linear-gradient(135deg,#ffcc00,#ff8800)}
+header h1{font-size:42px;margin:0;color:#0a0f1e}
+header p{color:#0a0f1e;font-weight:bold}
+section{padding:30px 20px}
+.card{background:#1a2340;padding:20px;margin:15px;border-radius:15px}
+.card h2{color:#ffcc00}
+.btn{display:inline-block;background:#ffcc00;color:#000;padding:15px 25px;border-radius:30px;text-decoration:none;font-weight:bold;margin-top:10px}
+footer{padding:20px;font-size:13px;opacity:.7}
+</style>
+</head>
+<body>
+<header>
+<h1>⚡ VOLTIX</h1>
+<p>Lumière Cool - Application Électricité à Porto Novo</p>
+<a class="btn" href="https://wa.me/22900000000">Nous Contacter sur WhatsApp</a>
+</header>
+<section>
+<div class="card"><h2>💡 Installation Électrique</h2><p>Installation maison, boutique, bureau à Porto Novo et Cotonou.</p></div>
+<div class="card"><h2>🔧 Dépannage Rapide</h2><p>Panne, court-circuit, disjoncteur ? On intervient vite.</p></div>
+<div class="card"><h2>🏠 Lumière Cool</h2><p>Éclairage moderne, économique et stylé pour ta maison.</p></div>
+<a class="btn" href="https://wa.me/22900000000">Demander un Devis Gratuit</a>
+</section>
+<footer>© 2026 VOLTIX - Porto Novo, Bénin</footer>
+</body>
+</html>
+Tu as tapé `index.html` en haut ?
