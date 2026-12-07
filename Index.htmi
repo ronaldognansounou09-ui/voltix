@@ -1,1 +1,94 @@
-
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VOLTIX LUMIERE - Ta lumiere, ton style</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="Messenger_creation_1696086511862974.jpg">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0a0a0a;color:#fff;padding-bottom:90px}
+.top{text-align:center;padding:20px 15px 5px}
+.logo-box{width:60px;height:60px;background:#d4af6a;border-radius:50%;margin:0 auto 10px;display:flex;align-items:center;justify-content:center}
+.logo-box svg{width:32px;height:32px}
+.top span{color:#d4af6a;letter-spacing:3px;font-size:13px}
+h1{color:#d4af6a;font-size:34px;line-height:1.1;margin:15px 0;text-align:center;font-family:Georgia,serif}
+.sub{text-align:center;color:#a08c5a;font-size:14px;margin-bottom:20px}
+.wrap{padding:0 15px}
+.row{display:flex;gap:12px;margin-bottom:15px}
+.card{flex:1;background:#111;border:1px solid #d4af6a;border-radius:15px;padding:18px 14px;position:relative}
+.card.full{flex:none;width:100%}
+.badge{position:absolute;top:-1px;right:-1px;background:#d4af6a;color:#000;padding:6px 10px;border-radius:0 15px 0 15px;font-size:11px;font-weight:bold}
+.card h3{color:#d4af6a;font-size:18px;margin:10px 0;text-align:center}
+.card img{width:100%;height:170px;object-fit:cover;border-radius:12px;border:1px solid #d4af6a}
+.list{list-style:none;margin:15px 0}
+.list li{font-size:13px;margin:10px 0;padding-left:28px;position:relative;line-height:1.4}
+.list li::before{content:">";position:absolute;left:0;top:0;background:#d4af6a;color:#000;width:20px;height:20px;border-radius:50%;text-align:center;font-weight:bold;font-size:12px;line-height:20px}
+.prix{text-align:center;color:#d4af6a;font-size:13px;margin:10px 0}
+.btn{background:linear-gradient(#e8c87a,#c9a24a);color:#000;border:none;width:100%;padding:13px;border-radius:10px;font-weight:bold;font-size:14px}
+.icon{font-size:35px;text-align:center;color:#d4af6a}
+#lampe{width:80px;height:80px;background:#d4af6a;border-radius:50%;margin:15px auto;box-shadow:0 0 30px #d4af6a}
+.produit{background:#222;border-radius:12px;padding:15px;margin:10px 0}
+.videos{padding:0 15px;margin-top:20px}
+.videos h2{color:#d4af6a;text-align:center;font-size:22px;margin-bottom:12px}
+.video-card{background:#111;border:1px solid #d4af6a;border-radius:15px;padding:16px;margin-bottom:12px;text-align:center}
+.video-card a{background:#000;color:#fff;border:1px solid #d4af6a;padding:12px 20px;border-radius:10px;text-decoration:none;display:inline-block;font-weight:bold;margin-top:10px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#111;border-top:1px solid #333;display:flex;padding:12px 0;z-index:20}
+.bottom a{flex:1;text-align:center;color:#888;text-decoration:none;font-size:12px}
+.bottom a.active{color:#d4af6a}
+.bottom .ic{font-size:22px;display:block}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:30;padding:20px}
+.box{background:#fff;color:#000;border-radius:15px;padding:20px}
+.box input{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:8px}
+.wa{background:#25D366;color:#fff;border:none;width:100%;padding:14px;border-radius:10px;font-weight:bold}
+.close{background:#eee;border:none;width:100%;padding:10px;border-radius:8px;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="top"><div class="logo-box"><svg viewBox="0 0 24 24" fill="#000"><path d="M13 2 L4 14 h6 l-1 8 L18 10 h-6 z"/></svg></div><span>VOLTIX LUMIERE</span></div>
+<h1>CHOISIS TON PLAN<br>D'ELECTRICITE</h1>
+<p class="sub">Selectionnez l'offre adaptee a votre espace - Porto-Novo</p>
+<div class="wrap" id="plans">
+<div class="card full center" style="text-align:center">
+<div id="lampe"></div>
+<h3>LUMINOSITE</h3>
+<input type="range" min="10" max="100" value="80" style="width:100%" oninput="lumi(this.value)">
+<div style="margin-top:12px"><button class="btn" style="width:auto;padding:10px 18px" onclick="allumer()">Allumer</button> <button class="btn" style="width:auto;padding:10px 18px" onclick="eteindre()">Eteindre</button></div>
+<div style="margin-top:10px"><button class="btn" style="width:auto;padding:8px 14px" onclick="couleur('white')">Blanc</button> <button class="btn" style="width:auto;padding:8px 14px" onclick="couleur('orange')">Chaud</button> <button class="btn" style="width:auto;padding:8px 14px" onclick="couleur('cyan')">Couleur</button></div>
+<p style="margin-top:10px;color:#22c55e">Batterie: 80% - En charge...</p>
+</div>
+<br>
+<div class="row">
+<div class="card"><div class="icon">A</div><h3>PLAN A STUDIO</h3><ul class="list"><li>Eclairage standard 3 pieces</li><li>Tableau electrique 1 chambre</li><li>Installation prise & interrupteur</li></ul><div class="prix">Prix Selon Marche</div><button class="btn" onclick="choisir('PLAN A STUDIO')">CHOISIR CE PLAN</button></div>
+<div class="card"><div class="badge">LE PLUS CHOISI</div><h3>PLAN B SALON LUXE</h3><img src="https://images.unsplash.com/photo-1618220179428-22790b461013?w=600"><ul class="list"><li>Eclairage premium 5 pieces</li><li>Spot encastres + suspensions design</li><li>Domotique basique incluse</li></ul><div class="prix">Prix Selon Marche</div><button class="btn" onclick="choisir('PLAN B SALON LUXE')">CHOISIR CE PLAN</button></div>
+</div>
+<div class="card full"><div class="icon">C</div><h3>PLAN C CHAMBRE</h3><ul class="list"><li>Eclairage chambre 2 pieces</li><li>Appliques murales incluses</li><li>Variateur d'ambiance</li></ul><div class="prix">Prix Selon Marche</div><button class="btn" onclick="choisir('PLAN C CHAMBRE')">CHOISIR CE PLAN</button></div>
+<div class="card full" style="margin-top:15px"><div class="icon">D</div><h3>PLAN D MAISON COMPLETE</h3><ul class="list"><li>Installation complete maison</li><li>Tableau electrique haute capacite</li><li>Smart home & securite inclus</li></ul><div class="prix">Prix Selon Marche</div><button class="btn" onclick="choisir('PLAN D MAISON COMPLETE')">CHOISIR CE PLAN</button></div>
+<div class="card full" style="margin-top:15px"><h3>SOLAIRE</h3><div class="produit"><b>Panneau Solaire</b><p>Pour charger VOLTIX</p></div><div class="produit"><b>Batterie Solaire</b><p>Autonomie longue duree</p></div><div class="produit"><b>Onduleur / Convertisseur</b><p>220V pour ta maison</p></div><div class="produit"><b>Regulateur de Charge</b><p>Protege ta batterie</p></div><div class="produit"><b>Cables + Supports</b><p>Installation complete</p></div><div class="prix">Kit Complet Solaire - Prix sur WhatsApp</div><button class="btn" onclick="whatsappDirect('2290148722719')">Commander sur WhatsApp</button></div>
+</div>
+<div class="videos"><h2>NOS VIDEOS</h2>
+<div class="video-card"><h3 style="color:#d4af6a">Installation Salon LUXE</h3><p style="font-size:13px;color:#aaa">Voir comment on installe un salon LUXE a Porto-Novo</p><a href="https://www.tiktok.com/@loriano.gnansounou" target="_blank">Voir sur TikTok</a></div>
+<div class="video-card"><h3 style="color:#d4af6a">3 Erreurs a eviter</h3><p style="font-size:13px;color:#aaa">Ne faites pas ces 3 erreurs en electricite</p><a href="https://www.tiktok.com/@loriano.gnansounou" target="_blank">Voir sur TikTok</a></div>
+<div style="text-align:center;margin-top:15px"><p>WhatsApp: 01 48 72 27 19</p><br><a href="https://wa.me/2290148722719" style="background:#25D366;color:#fff;padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:bold">Discuter sur WhatsApp</a></div>
+</div>
+<div class="bottom">
+<a href="#" class="active"><span class="ic">Accueil</span>Accueil</a>
+<a href="#plans"><span class="ic">Plans</span>Plans</a>
+<a href="#plans"><span class="ic">Projets</span>Projets</a>
+<a href="#" onclick="openCompte()"><span class="ic">Compte</span>Compte</a>
+</div>
+<div id="modal" class="modal"><div class="box"><h2 id="t">Plan</h2><p style="margin:10px 0;color:#555">Un technicien VOLTIX vous appellera pour le devis et l'installation a Porto-Novo.</p><input id="nom" placeholder="Votre nom"><input id="quartier" placeholder="Votre quartier - ex: Ouando"><button class="wa" onclick="whatsapp()">Commander sur WhatsApp</button><button class="close" onclick="document.getElementById('modal').style.display='none'">Fermer</button></div></div>
+<script>
+let planChoisi='';
+function allumer(){let l=document.getElementById("lampe");if(l){l.style.opacity="1";}alert('Lampe allumee');}
+function eteindre(){let l=document.getElementById("lampe");if(l){l.style.opacity="0.2";}alert('Lampe eteinte');}
+function couleur(c){let l=document.getElementById("lampe");if(l){l.style.background=c;}}
+function lumi(v){let l=document.getElementById("lampe");if(l){l.style.opacity=v/100;}}
+function choisir(p){planChoisi=p;document.getElementById('t').innerText=p;document.getElementById('modal').style.display='block';}
+function openCompte(){alert('Compte VOLTIX - Porto-Novo\nTel: 01 48 72 27 19');}
+function whatsapp(){let n=document.getElementById('nom').value||'Client';let q=document.getElementById('quartier').value||'Non precise';let msg='Bonjour VOLTIX, je veux le '+planChoisi+'%0ANom : '+n+'%0AQuartier : '+q;window.open('https://wa.me/2290148722719?text='+msg,'_blank');}
+function whatsappDirect(m){window.open('https://wa.me/'+m,'_blank');}
+</script>
+</body>
+</html>
