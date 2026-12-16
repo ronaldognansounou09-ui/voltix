@@ -1,0 +1,16 @@
+{
+  "name": "VOLTIX LUMIÈRE",
+  "short_name": "VOLTIX",
+  "description": "Ta lumière, ton style - Porto-Novo",
+  "start_url": "./index.htm",
+  "display": "standalone",
+  "background_color": "#0a0a0a",
+  "theme_color": "#d4af6a",
+  "icons": [
+    {
+      "src": "Messenger_creation_1696086511862974.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}
