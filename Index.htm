@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<link rel="manifest" href="manifest.json">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VOLTIX LUMIERE - Ta lumière, ton style</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0a0a0a;color:#fff;padding-bottom:100px}
+.top{padding:25px 15px;text-align:center;background:#111;border-bottom:2px solid #d4af6a}
+.top h1{color:#d4af6a;font-size:32px;letter-spacing:2px}
+.top p{color:#ccc;margin-top:6px}
+.hero{padding:20px 15px;text-align:center;background:linear-gradient(180deg,#1a1a1a,#0a0a0a);border-bottom:1px solid #d4af6a}
+.hero img{width:90%;max-width:400px;border-radius:20px;margin:15px 0;border:2px solid #d4af6a}
+.hero h2{color:#fff;font-size:22px;line-height:1.3}
+.hero h2 span{color:#d4af6a}
+.hero p{color:#ddd;margin-top:10px;line-height:1.5}
+.badge{background:#d4af6a;color:#000;padding:7px 14px;border-radius:20px;font-size:12px;font-weight:bold;display:inline-block;margin-top:12px}
+.espoir{background:#d4af6a;color:#000;padding:15px;border-radius:15px;margin:15px}
+.espoir h3{font-size:18px}
+.espoir p{font-size:14px;margin-top:5px}
+.search{margin:15px;padding:0 15px}
+.search input{width:100%;padding:14px;border-radius:30px;border:2px solid #d4af6a;background:#1a1a1a;color:#fff;font-size:16px;outline:none}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:10px 15px}
+.cats button{background:#1a1a1a;color:#fff;border:1px solid #d4af6a;padding:10px 16px;border-radius:20px;white-space:nowrap}
+.cats button.active{background:#d4af6a;color:#000}
+.section{padding:15px}
+.section h2{color:#d4af6a;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:#1a1a1a;border-radius:15px;overflow:hidden;border:1px solid #333}
+.card img{width:100%;height:130px;object-fit:cover}
+.card .info{padding:10px;text-align:left}
+.card h3{font-size:14px}
+.card p{font-size:12px;color:#aaa;margin:5px 0}
+.price{color:#d4af6a;font-weight:bold;font-size:16px}
+.add{width:100%;background:#d4af6a;border:none;padding:10px;border-radius:20px;font-weight:bold;margin-top:8px}
+.box{background:#1a1a1a;margin:15px;padding:20px;border-radius:15px;border:1px solid #d4af6a;text-align:left;line-height:1.6}
+.box h2{color:#d4af6a;margin-bottom:10px}
+.videoCard{background:#1a1a1a;border-radius:15px;overflow:hidden;border:1px solid #d4af6a;margin-bottom:15px}
+.videoCard img{width:100%;height:180px;object-fit:cover}
+.videoCard .vinfo{padding:12px;text-align:left}
+.videoCard .vinfo h3{font-size:15px}
+.videoCard .vinfo p{font-size:13px;color:#aaa;margin:6px 0}
+.play{display:block;background:#ff0000;color:#fff;text-align:center;padding:12px;border-radius:25px;text-decoration:none;font-weight:bold;margin-top:8px}
+.plan{background:#1a1a1a;border:2px solid #d4af6a;border-radius:15px;padding:18px;margin-bottom:15px;text-align:left}
+.plan.pop{border-color:#25D366;background:#14251a}
+.plan h3{color:#d4af6a;font-size:18px}
+.plan .prix{font-size:22px;font-weight:bold;margin:10px 0}
+.plan p{font-size:13px;color:#ddd;line-height:1.6}
+.plan button{width:100%;background:#d4af6a;border:none;padding:12px;border-radius:25px;font-weight:bold;margin-top:10px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#111;padding:12px;display:flex;gap:10px;border-top:2px solid #d4af6a}
+.bottom a,.bottom button{flex:1;text-align:center;padding:14px;border-radius:30px;font-weight:bold;text-decoration:none;border:none;font-size:14px}
+.wa{background:#25D366;color:#fff}
+.cart{background:#d4af6a;color:#000}
+</style>
+</head>
+<body>
+
+<div class="top">
+<h1>VOLTIX LUMIERE</h1>
+<p>Ta lumière, ton style</p>
+<p>Malanhoui - Porto-Novo - Installation Complete</p>
+<span class="badge">NOUVELLES LAMPES DISPONIBLES</span>
+</div>
+
+<div class="hero">
+<img src="Messenger_creation_1696086511862974.jpg">
+<h2>Besoin de lumière<br><span>même sans électricité ?</span></h2>
+<p>Pour chaque maison, une lumière qui ne s'éteint jamais.</p>
+<div class="espoir">
+<h3>Une lampe, un espoir</h3>
+<p>Aide à chaque maison de s'éclairer. Livraison rapide partout en Afrique - Installation complète - Garantie qualité.</p>
+</div>
+</div>
+
+<div class="search">
+<input id="recherche" onkeyup="chercher()" placeholder="Rechercher une lampe comme Google...">
+</div>
+
+<div class="cats">
+<button class="active" onclick="filtre('tout',this)">Tout</button>
+<button onclick="filtre('solaire',this)">Solaire</button>
+<button onclick="filtre('chambre',this)">Chambre</button>
+<button onclick="filtre('salon',this)">Salon</button>
+<button onclick="filtre('bureau',this)">Bureau</button>
+<button onclick="filtre('exterieur',this)">Extérieur</button>
+</div>
+
+<div class="section">
+<h2>Nos Lampes Disponibles</h2>
+<div class="grid" id="produits"></div>
+</div>
+
+<div class="section">
+<h2>🎥 Vidéos VOLTIX - Regarde comment ça brille</h2>
+
+<div class="videoCard">
+<img src="Messenger_creation_1696086511862974.jpg">
+<div class="vinfo"><h3>1. Lampe Solaire VOLTIX en pleine nuit</h3><p>Vois comment une seule lampe éclaire toute une chambre même sans électricité.</p><a class="play" href="https://www.youtube.com/results?search_query=lampe+solaire+maison+afrique+nuit">▶ Regarder la vidéo</a></div>
+</div>
+
+<div class="videoCard">
+<img src="Messenger_creation_1696086511862974.jpg">
+<div class="vinfo"><h3>2. Installation complète à Malanhoui</h3><p>Comment on installe le panneau solaire + les lampes chez toi à Porto-Novo.</p><a class="play" href="https://www.youtube.com/results?search_query=installation+panneau+solaire+maison+afrique">▶ Regarder la vidéo</a></div>
+</div>
+
+<div class="videoCard">
+<img src="Messenger_creation_1696086511862974.jpg">
+<div class="vinfo"><h3>3. Kit Solaire pour toute la maison</h3><p>Un panneau, 3 lampes, charge téléphone. La solution pour les coupures.</p><a class="play" href="https://www.youtube.com/results?search_query=kit+solaire+maison+complet+afrique">▶ Regarder la vidéo</a></div>
+</div>
+<p style="font-size:12px;color:#aaa;margin-top:5px">Quand tu auras tes propres vidéos, on va les mettre ici à la place.</p>
+</div>
+
+<div class="section">
+<h2>⚡ Nos Plans d'Électricité - Choisis ton plan</h2>
+
+<div class="plan">
+<h3>💡 PLAN ESPOIR - Petite Maison</h3>
+<div class="prix">45.000 FCFA</div>
+<p>✅ 1 Panneau solaire petit<br>✅ 2 Lampes solaires<br>✅ 1 Torche rechargeable<br>✅ Charge téléphone USB<br>✅ Installation à Malanhoui incluse<br>✅ Pour 1 chambre + salon</p>
+<button onclick="commanderPlan('PLAN ESPOIR - 45.000 FCFA')">Choisir ce plan</button>
+</div>
+
+<div class="plan pop">
+<h3>🏠 PLAN FAMILLE - Maison Complète ⭐ LE PLUS CHOISI</h3>
+<div class="prix">85.000 FCFA</div>
+<p>✅ 1 Grand panneau solaire<br>✅ 4 Lampes solaires (chambre, salon, cuisine)<br>✅ 1 Lampe extérieure<br>✅ Charge 2 téléphones en même temps<br>✅ Installation complète + Garantie 1 an<br>✅ Pour toute la famille</p>
+<button onclick="commanderPlan('PLAN FAMILLE - 85.000 FCFA')">Choisir ce plan</button>
+</div>
+
+<div class="plan">
+<h3>🏪 PLAN BUSINESS - Boutique / Bureau</h3>
+<div class="prix">150.000 FCFA</div>
+<p>✅ 2 Panneaux solaires<br>✅ 6 Lampes puissantes<br>✅ 1 Ventilateur solaire<br>✅ Éclairage boutique toute la nuit<br>✅ Installation + Suivi gratuit<br>✅ Pour boutique, salon de coiffure, bureau</p>
+<button onclick="commanderPlan('PLAN BUSINESS - 150.000 FCFA')">Choisir ce plan</button>
+</div>
+
+<div class="plan">
+<h3>🌍 PLAN VILLAGE - Grand Projet</h3>
+<div class="prix">Sur devis - WhatsApp</div>
+<p>✅ Pour école, église, centre de santé, village<br>✅ Plusieurs panneaux + lampadaires<br>✅ Éclairage pour tout le quartier<br>✅ Étude gratuite + Devis personnalisé<br>✅ Livraison partout en Afrique et dans le monde</p>
+<button onclick="commanderPlan('PLAN VILLAGE - Je veux un devis')">Demander un devis</button>
+</div>
+</div>
+
+<div class="box">
+<h2>À propos de VOLTIX</h2>
+<p><b>Quartier :</b> Malanhoui, Porto-Novo, Bénin - C'est permanent, tu peux nous trouver là toujours.</p>
+<p><b>Notre mission :</b> Apporter la lumière là où les gens ont besoin d'électricité. Une lampe, un espoir.</p>
+<p><b>Livraison :</b> Nous livrons un peu partout en Afrique et dans le monde entier, surtout là où ils ont besoin d'électricité. Livraison rapide partout en Afrique.</p>
+<p><b>Téléphone / WhatsApp :</b> 01 48 72 27 19</p>
+<p><b>Garantie :</b> Installation complète - Garantie qualité</p>
+<p><b>Qualité :</b> Lampes durables, solaires, rechargeables, modernes.</p>
+</div>
+
+<div class="box">
+<h2>Pourquoi les clients nous aiment ?</h2>
+<p>✅ Lampe qui dure longtemps</p>
+<p>✅ Charge avec le soleil, pas besoin d'électricité</p>
+<p>✅ Prix abordable pour tout le monde</p>
+<p>✅ Livraison rapide en Afrique</p>
+<p>✅ Installation complète à Porto-Novo</p>
+</div>
+
+<div class="bottom">
+<a class="wa" href="https://wa.me/229148722719?text=Bonjour%20VOLTIX%2C%20je%20veux%20commander%20une%20lampe">WhatsApp</a>
+<button class="cart" onclick="voirPanier()">Panier (<span id="nb">0</span>) - Commander</button>
+</div>
+
+<script>
+let produits=[
+{name:"Lampe Solaire VOLTIX Pro",cat:"solaire",prix:25000,desc:"Solaire, 12h de lumière, USB"},
+{name:"Lampe Chambre Douce",cat:"chambre",prix:12000,desc:"Lumière douce pour dormir"},
+{name:"Lampe Salon Luxe",cat:"salon",prix:35000,desc:"Grande lampe moderne salon"},
+{name:"Lampe Bureau LED",cat:"bureau",prix:15000,desc:"Pour étudier et travailler"},
+{name:"Lampe Extérieur Solaire",cat:"exterieur",prix:28000,desc:"Pour cour, jardin, rue"},
+{name:"Torche VOLTIX Puissante",cat:"exterieur",prix:8000,desc:"Torche rechargeable"},
+{name:"Kit Solaire Maison",cat:"solaire",prix:85000,desc:"Panneau + 3 lampes + charge téléphone"},
+{name:"Lampe Enfant Étoile",cat:"chambre",prix:10000,desc:"Jolie lampe pour enfant"},
+{name:"Lampe Portable Voyage",cat:"solaire",prix:18000,desc:"Petite, légère, partout"},
+{name:"Lampe Secours Urgence",cat:"solaire",prix:20000,desc:"Pour coupure d'électricité"}
+];
+let panier=[];
+function afficher(liste){
+let html="";
+liste.forEach((p)=>{
+html+=`<div class="card"><img src="Messenger_creation_1696086511862974.jpg"><div class="info"><h3>${p.name}</h3><p>${p.desc}</p><div class="price">${p.prix} FCFA</div><button class="add" onclick="ajouter(${produits.indexOf(p)})">+ Ajouter</button></div></div>`;
+});
+document.getElementById("produits").innerHTML=html;
+}
+afficher(produits);
+function ajouter(i){panier.push(produits[i]);document.getElementById("nb").innerText=panier.length;alert(produits[i].name+" ajouté au panier !");}
+function chercher(){
+let mot=document.getElementById("recherche").value.toLowerCase();
+let f=produits.filter(p=>p.name.toLowerCase().includes(mot));
+afficher(f);
+}
+function filtre(c,btn){
+document.querySelectorAll(".cats button").forEach(b=>b.classList.remove("active"));
+btn.classList.add("active");
+if(c=="tout") afficher(produits);
+else afficher(produits.filter(p=>p.cat==c));
+}
+function commanderPlan(nom){
+window.open("https://wa.me/229148722719?text=Bonjour VOLTIX, je veux le "+encodeURIComponent(nom));
+}
+function voirPanier(){
+if(panier.length==0){alert("Ton panier est vide. Ajoute une lampe d'abord.");return;}
+let total=0;let msg="Bonjour VOLTIX, je veux commander :%0A";
+panier.forEach(p=>{total+=p.prix;msg+="- "+p.name+" : "+p.prix+" FCFA%0A";});
+msg+="%0ATotal : "+total+" FCFA%0AJe suis à : ";
+window.open("https://wa.me/229148722719?text="+msg);
+}
+</script>
+</body>
+</html>
